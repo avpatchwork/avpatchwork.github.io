@@ -127,6 +127,10 @@ a { color: inherit; }
 .family article { display: flex; flex-direction: column; }
 .family .beta { margin-top: auto; padding-top: 14px; font-weight: 600; font-size: 15px; text-decoration: none; }
 .family .beta:hover { text-decoration: underline; }
+.family .soon-card { position: relative; overflow: hidden; }
+.family .soon-banner { position: absolute; top: 30px; right: -46px; transform: rotate(45deg); width: 180px; text-align: center; padding: 5px 0; background: var(--dmx); color: #1a1405; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+.family .soon-card img { opacity: .8; }
+.family .soon-text { color: var(--ink-soft); }
 .family-note { margin: 14px 0 0; color: var(--ink-soft); font-size: 15px; }
 
 /* Get it: one row per platform, like labelled rack ports */
@@ -300,10 +304,10 @@ footer a { color: var(--ink-soft); }
   <h2>Three small tools for show day.</h2>
   <div class="family">
     <article><img src="img/family-showclock.png" alt="" width="96" height="96" loading="lazy"><h3>Show Clock</h3><p>A stage timer and speaker clock for any screen: HDMI, AirPlay, nearby devices or a web browser. Count down or up, catch up when the show runs late, and import a CSV run of show.</p><p class="plats">iPhone, iPad &amp; Mac: public beta · Stream Deck &amp; Bitfocus Companion: coming soon · Android &amp; Windows: coming</p><a class="beta" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener">Try the Show Clock beta</a></article>
-    <article><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><p class="plats">iPhone, iPad &amp; Mac: public beta · Android &amp; Windows: coming</p><a class="beta" href="https://testflight.apple.com/join/XErZgbYY" rel="noopener">Try the DMX Pocket beta</a></article>
+    <article class="soon-card"><span class="soon-banner">Coming soon</span><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><p class="plats">iPhone, iPad, Mac, Android &amp; Windows</p><span class="beta soon-text">Coming soon</span></article>
     <article><img src="img/family-cablelabeler.png" alt="" width="96" height="96" loading="lazy"><h3>Cable Labeler</h3><p>Matching labels for both ends of every cable, for Brother P-touch, Dymo and Avery sheets, printed or saved as a PDF.</p><p class="plats">iPhone, iPad &amp; Mac: public beta · Android &amp; Windows: coming</p><a class="beta" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener">Try the Cable Labeler beta</a></article>
   </div>
-  <p class="family-note">Free. In App Store review now; until then, try the public beta on iPhone, iPad and Mac through Apple's TestFlight app. Android and Windows are coming.</p>
+  <p class="family-note">Free. Show Clock and Cable Labeler are in App Store review now; until then, try their public betas on iPhone, iPad and Mac through Apple's TestFlight app. DMX Pocket, Android and Windows are coming.</p>
 </div></section>
 
 <section><div class="wrap">
