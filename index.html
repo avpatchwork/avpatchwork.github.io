@@ -29,7 +29,9 @@
   --rack: #13253b;         /* hero band: rack-panel navy */
   --rack-ink: #e9eef5;
   --rack-soft: #9fb0c4;
-  --live: #1f8f4e;
+  --live: #17803f;
+  --kicker: #a84a06;      /* section labels: HDMI orange, darkened to pass AA on the light ground */
+  --beta: #2563c9;
   --wait: #a2690b;
   --signal: #1f6feb;       /* the only color for things you can click (family design rule) */
   --hdmi: #e5730d; --sdi: #2f7de1; --xlr: #d23b3b; --dmx: #c79a12; --net: #2aa39a;
@@ -40,13 +42,13 @@
   :root:not([data-theme="light"]) {
     --ground: #0c131c; --panel: #131d29; --ink: #e6ecf3; --ink-soft: #97a6b8; --rule: #233142;
     --rack: #0f1f33; --rack-ink: #e9eef5; --rack-soft: #93a6bd; --live: #4cc07f; --wait: #e0a94a;
-    color-scheme: dark;
+    --kicker: #e5730d; --beta: #4c9bff; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ground: #0c131c; --panel: #131d29; --ink: #e6ecf3; --ink-soft: #97a6b8; --rule: #233142;
   --rack: #0f1f33; --rack-ink: #e9eef5; --rack-soft: #93a6bd; --live: #4cc07f; --wait: #e0a94a;
-  color-scheme: dark;
+  --kicker: #e5730d; --beta: #4c9bff; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -80,6 +82,12 @@ a { color: inherit; }
 .btn {
   display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 18px; border-radius: 10px;
   font-weight: 650; font-size: 16px; text-decoration: none; line-height: 1.2;
+  transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s, background-color .18s, border-color .18s;
+}
+.btn:active { transform: translateY(1px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary:hover, .row .btn.store:hover { box-shadow: 0 10px 24px -8px rgba(31,111,235,.6); }
 }
 .btn small { display: block; font: 500 12px/1.2 var(--sans); opacity: .8; }
 .btn.primary { background: var(--signal); color: #fff; }
@@ -98,6 +106,7 @@ a { color: inherit; }
   .patch path:nth-of-type(4) { animation-delay: .45s; } .patch path:nth-of-type(5) { animation-delay: .6s; }
   @keyframes run { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
 }
+
 
 /* Parallax: three planes in the hero (grid at the back, cables in the middle, gear in front).
    app.js-free: a few lines at the end of the page set --p (scroll) and --mx/--my (pointer). */
@@ -123,7 +132,11 @@ a { color: inherit; }
 }
 .family h3 { margin: 18px 0 4px; font-size: 20px; }
 .family p { margin: 0; color: var(--ink-soft); font-size: 15px; }
-.family p.plats { margin-top: 10px; font-size: 13px; color: var(--ink-soft); opacity: .85; }
+.family .plats { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.family .plats li { font: 600 12px/1 var(--sans); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-soft); }
+.family .plats li span { font-weight: 500; opacity: .85; }
+.family .plats li.beta { border-color: var(--beta); color: var(--beta); }
+.family .plats li.live { border-color: var(--live); color: var(--live); }
 .family article { display: flex; flex-direction: column; }
 .family .beta { margin-top: auto; padding-top: 14px; font-weight: 600; font-size: 15px; text-decoration: none; }
 .family .beta:hover { text-decoration: underline; }
@@ -146,11 +159,17 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.02em; line-height: 1
 .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
 .status.live { color: var(--live); }
 .status.wait { color: var(--wait); }
+.status.beta { color: var(--beta); }
 .row .btn.store { background: var(--signal); color: #fff; white-space: nowrap; }
 .row .btn.store:hover { opacity: .88; }
 .row .soon { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
 
 /* Show the app */
+.desk { margin: 0 0 22px; }
+.desk img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 30px 60px -30px rgba(8, 20, 40, .45); }
+.desk figcaption { margin-top: 10px; font-size: 15px; color: var(--ink-soft); }
+.desk figcaption b { color: var(--ink); }
 .media { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .media figure { margin: 0; }
 .media img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--rule); }
@@ -162,10 +181,13 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.02em; line-height: 1
 
 /* What it does */
 .does { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
-.does div { padding-block: 18px; border-top: 1px solid var(--rule); }
+.does div { position: relative; padding-block: 20px 18px; border-top: 1px solid var(--rule); }
+.does div::before { content: ""; position: absolute; top: -2px; left: 0; width: 44px; height: 3px; border-radius: 2px; background: var(--tag, var(--hdmi)); }
+.does div:nth-child(1) { --tag: var(--sdi); } .does div:nth-child(2) { --tag: var(--hdmi); }
+.does div:nth-child(3) { --tag: var(--dmx); } .does div:nth-child(4) { --tag: var(--net); }
 .does h3 { margin: 0 0 4px; font-size: 18px; }
 .does p { margin: 0; color: var(--ink-soft); font-size: 16px; max-width: 34em; }
-.does .label { color: var(--hdmi); }
+.does .label, .label.kicker { color: var(--kicker); }
 
 .privacy { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px; }
 .privacy p { margin: 0; max-width: 46em; color: var(--ink-soft); }
@@ -206,22 +228,25 @@ footer a { color: var(--ink-soft); }
     <span class="label">For live-event AV crews</span>
     <h1>Plan the signal.</h1>
     <p class="lede">Paste an AV order and get a <b>patched wiring diagram</b>, the <b>cable pick list</b> and the adapters you'll need, before the truck is loaded.</p>
-    <div class="cta">
+    <div class="cta" id="cta">
       <a class="btn primary" href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Get it for Windows<small>Microsoft Store · free</small></a>
       <a class="btn ghost" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">Try the iPhone, iPad &amp; Mac beta<small>TestFlight · free</small></a>
     </div>
   </div>
-  <svg class="patch" viewBox="0 0 520 300" role="img" aria-label="Cables in HDMI, SDI, audio and DMX colors running from a laptop, a camera and two mics into a switcher and an audio console">
+  <svg class="patch" viewBox="0 0 520 300" role="img" aria-label="Color-coded cables: a laptop (HDMI) and a camera (SDI) into a video switcher feeding the projector, and two mics (XLR) into an audio console feeding the PA">
     <g class="plane-cables">
     <path d="M140 60 H215 V60 H300" stroke="var(--hdmi)"/>
     <path d="M140 136 H232 V96 H300" stroke="var(--sdi)"/>
     <path d="M140 204 H249 V204 H300" stroke="var(--xlr)"/>
     <path d="M140 264 H266 V228 H300" stroke="var(--xlr)"/>
+    <path d="M450 78 H520" stroke="var(--hdmi)"/>
+    <path d="M450 258 H520" stroke="var(--xlr)"/>
     <circle cx="140" cy="60" r="5" fill="var(--hdmi)"/><circle cx="300" cy="60" r="5" fill="var(--hdmi)"/>
     <circle cx="140" cy="136" r="5" fill="var(--sdi)"/><circle cx="300" cy="96" r="5" fill="var(--sdi)"/>
     <circle cx="140" cy="204" r="5" fill="var(--xlr)"/><circle cx="300" cy="204" r="5" fill="var(--xlr)"/>
     <circle cx="140" cy="264" r="5" fill="var(--xlr)"/><circle cx="300" cy="228" r="5" fill="var(--xlr)"/>
-    <circle cx="450" cy="78" r="5" fill="var(--hdmi)"/><circle cx="450" cy="258" r="5" fill="var(--dmx)"/>
+    <circle cx="450" cy="78" r="5" fill="var(--hdmi)"/><circle cx="450" cy="258" r="5" fill="var(--xlr)"/>
+    <text x="516" y="71" font-size="8" class="dim" text-anchor="end">TO PROJ</text><text x="516" y="251" font-size="8" class="dim" text-anchor="end">TO PA</text>
     <rect x="196" y="51" width="38" height="16" rx="3" fill="#0f1d2e" stroke="var(--hdmi)" stroke-width=".8"/>
     <text x="215" y="62.5" font-size="9" font-weight="700" text-anchor="middle" style="fill:var(--hdmi)">HDMI</text>
     <rect x="252" y="128" width="30" height="16" rx="3" fill="#0f1d2e" stroke="var(--sdi)" stroke-width=".8"/>
@@ -244,38 +269,17 @@ footer a { color: var(--ink-soft); }
     <rect class="box" x="300" y="160" width="150" height="116" rx="7"/><rect class="hd" x="300" y="160" width="150" height="20" rx="7"/>
     <text x="310" y="175" font-size="11" font-weight="700">AUDIO CONSOLE</text>
     <text x="310" y="208" font-size="10" class="dim">CH 1</text><text x="310" y="232" font-size="10" class="dim">CH 2</text>
-    <text x="440" y="262" font-size="10" class="dim" text-anchor="end">DMX</text>
+    <text x="440" y="262" font-size="10" class="dim" text-anchor="end">MAIN L/R</text>
 
     </g>
   </svg>
 </div></div>
 
 <main>
-<section id="get"><div class="wrap">
-  <span class="label" style="color:var(--hdmi)">Download</span>
-  <h2>Free on Windows today. iPhone, iPad and Mac in public beta.</h2>
-  <div class="get">
-    <div class="row">
-      <div class="plat">Windows<span class="label">10 and 11</span></div>
-      <p><span class="status live">Live</span>&ensp;Full app from the Microsoft Store.</p>
-      <a class="btn store" href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Microsoft Store</a>
-    </div>
-    <div class="row">
-      <div class="plat">iPhone, iPad, Mac<span class="label">Public beta</span></div>
-      <p><span class="status live">Live</span>&ensp;Join the beta through Apple's TestFlight app. The App Store release is in review.</p>
-      <a class="btn store" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">Join on TestFlight</a>
-    </div>
-    <div class="row">
-      <div class="plat">Android<span class="label">Phones and tablets</span></div>
-      <p><span class="status wait">Coming soon</span>&ensp;On its way to Google Play.</p>
-      <span class="soon">Not yet available</span>
-    </div>
-  </div>
-</div></section>
-
 <section><div class="wrap">
-  <span class="label" style="color:var(--hdmi)">The app</span>
+  <span class="label kicker">The app</span>
   <h2>From a pasted order to the cables on the cart.</h2>
+  <figure class="desk"><img src="img/windows-diagram.jpg" alt="AV Patchwork on Windows: a sales-meeting plan with laptop, camera, switcher, projector, LED wall and audio console, every cable labelled with type and length" loading="lazy" width="1600" height="900"><figcaption><b>On Windows.</b> The whole room on one screen, every run labelled with its cable and length.</figcaption></figure>
   <div class="media">
     <figure><img src="img/1-diagram.jpg" alt="A wiring diagram with a switcher, projector, LED wall and audio console" loading="lazy" width="506" height="1100"><figcaption><b>Diagram.</b> Every port, every cable, color-coded by signal.</figcaption></figure>
     <figure><img src="img/2-import.jpg" alt="Importing a pasted AV order" loading="lazy" width="506" height="1100"><figcaption><b>Import.</b> Paste a gear list; the app finds the models.</figcaption></figure>
@@ -287,8 +291,31 @@ footer a { color: var(--ink-soft); }
   </div>
 </div></section>
 
+<section id="get"><div class="wrap">
+  <span class="label kicker">Download</span>
+  <h2>Free on Windows today. iPhone, iPad and Mac in public beta.</h2>
+  <div class="get" id="get-rows">
+    <div class="row">
+      <div class="plat">Windows<span class="label">10 and 11</span></div>
+      <p><span class="status live">Live</span>&ensp;Full app from the Microsoft Store.</p>
+      <a class="btn store" href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Microsoft Store</a>
+    </div>
+    <div class="row">
+      <div class="plat">iPhone, iPad, Mac<span class="label">Public beta</span></div>
+      <p><span class="status beta">Beta</span>&ensp;Join the beta through Apple's TestFlight app. The App Store release is waiting for Apple's review.</p>
+      <a class="btn store" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">Join on TestFlight</a>
+    </div>
+    <div class="row">
+      <div class="plat">Android<span class="label">Phones and tablets</span></div>
+      <p><span class="status wait">Coming soon</span>&ensp;On its way to Google Play.</p>
+      <span class="soon">Not yet available</span>
+    </div>
+  </div>
+</div></section>
+
+
 <section><div class="wrap">
-  <span class="label" style="color:var(--hdmi)">What it does</span>
+  <span class="label kicker">What it does</span>
   <h2>Built around how a show actually gets wired.</h2>
   <div class="does">
     <div><span class="label">Gear</span><h3>Thousands of real models</h3><p>Switchers, displays, projectors, consoles, stage boxes, speakers and lights, each with its real ports.</p></div>
@@ -299,19 +326,19 @@ footer a { color: var(--ink-soft); }
 </div></section>
 
 <section id="family"><div class="wrap">
-  <span class="label" style="color:var(--hdmi)">More from AV Patchwork</span>
+  <span class="label kicker">More from AV Patchwork</span>
   <h2>Three small tools for show day.</h2>
   <div class="family">
-    <article><img src="img/family-showclock.png" alt="" width="96" height="96" loading="lazy"><h3>Show Clock</h3><p>A stage timer and speaker clock for any screen: HDMI, AirPlay, nearby devices or a web browser. Count down or up, catch up when the show runs late, and import a CSV run of show.</p><p class="plats">iPhone, iPad &amp; Mac: public beta · Android &amp; Windows: coming</p><a class="beta" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener">Try the Show Clock beta</a></article>
-    <article class="soon-card"><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><p class="plats">iPhone, iPad, Mac, Android &amp; Windows</p><span class="beta soon-text">Coming soon</span></article>
-    <article><img src="img/family-cablelabeler.png" alt="" width="96" height="96" loading="lazy"><h3>Cable Labeler</h3><p>Matching labels for both ends of every cable, for Brother P-touch, Dymo and Avery sheets, printed or saved as a PDF.</p><p class="plats">iPhone, iPad &amp; Mac: public beta · Android &amp; Windows: coming</p><a class="beta" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener">Try the Cable Labeler beta</a></article>
+    <article><img src="img/family-showclock.png" alt="" width="96" height="96" loading="lazy"><h3>Show Clock</h3><p>A stage timer and speaker clock for any screen: HDMI, AirPlay, nearby devices or a web browser. Count down or up, catch up when the show runs late, and import a CSV run of show.</p><ul class="plats" aria-label="Platforms"><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li data-win>Windows <span>soon</span></li><li>Android <span>soon</span></li></ul><a class="beta" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener">Try the Show Clock beta</a></article>
+    <article class="soon-card"><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><ul class="plats" aria-label="Platforms"><li>iPhone, iPad &amp; Mac <span>soon</span></li><li>Windows <span>soon</span></li><li>Android <span>soon</span></li></ul><span class="beta soon-text">Coming soon</span></article>
+    <article><img src="img/family-cablelabeler.png" alt="" width="96" height="96" loading="lazy"><h3>Cable Labeler</h3><p>Matching labels for both ends of every cable, for Brother P-touch, Dymo and Avery sheets, printed or saved as a PDF.</p><ul class="plats" aria-label="Platforms"><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li data-win>Windows <span>soon</span></li><li>Android <span>soon</span></li></ul><a class="beta" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener">Try the Cable Labeler beta</a></article>
   </div>
-  <p class="family-note">Free. Show Clock and Cable Labeler are in App Store review now; until then, try their public betas on iPhone, iPad and Mac through Apple's TestFlight app. DMX Pocket, Android and Windows are coming.</p>
+  <p class="family-note">Free. Show Clock and Cable Labeler are waiting for App Store review; try them now in public beta on iPhone, iPad and Mac through Apple's TestFlight app. Windows versions are on their way to the Microsoft Store; DMX Pocket and Android are coming.</p>
 </div></section>
 
 <section><div class="wrap">
   <div class="privacy">
-    <span class="label" style="color:var(--hdmi)">Your work stays yours</span>
+    <span class="label kicker">Your work stays yours</span>
     <p style="margin-top:8px">There's no account to make. Projects stay on your device, or in your own iCloud on Apple devices. Client names and pricing on imported orders are never kept. Read the <a href="privacy.html">privacy policy</a>.</p>
   </div>
 </div></section>
@@ -319,10 +346,19 @@ footer a { color: var(--ink-soft); }
 
 <footer><div class="wrap">
   <span>© <span id="y">2026</span> AV Patchwork</span>
-  <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+  <a href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Microsoft Store</a><a href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">TestFlight beta</a><a href="#family">Apps</a>
+  <a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:support@avpatchwork.com">support@avpatchwork.com</a>
 </div></footer>
 <script>
 document.getElementById("y").textContent = new Date().getFullYear();
+// Apple visitors see the TestFlight beta first (in the hero and the download list); everyone else sees Windows first.
+(() => {
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent));
+  if (!apple) return;
+  const cta = document.getElementById("cta"), [win, beta] = cta.children;
+  win.className = "btn ghost"; beta.className = "btn primary"; cta.prepend(beta);
+  const rows = document.getElementById("get-rows"); rows.prepend(rows.children[1]);
+})();
 // Parallax: scroll progress through the hero (--p) and pointer position over it (--mx/--my).
 // Skipped entirely when reduced motion is on.
 (() => {
