@@ -24,7 +24,7 @@
 
 <main><div class="wrap">
   <h1>Privacy Policy</h1>
-  <p class="updated">Show Clock, DMX Pocket and Cable Labeler · Last updated: December 5, 2026</p>
+  <p class="updated">Show Clock, DMX Pocket and Cable Labeler · Last updated: December 14, 2026</p>
 
   <p>Show Clock, DMX Pocket and Cable Labeler (“the apps”) are free apps for AV and live-event crews from the makers of AV Patchwork, for iPhone, iPad, Mac, Android and Windows. This policy explains what happens to information when you use them. AV Patchwork itself has <a href="privacy.html">its own policy</a>.</p>
 
@@ -38,10 +38,11 @@
   <p>The apps have no account or sign-in, and we don't run servers that collect your data.</p>
 
   <h2>Show Clock and your local network</h2>
-  <p>Show Clock sends the clock to your other screens directly, without going through the internet or our servers:</p>
+  <p>Show Clock sends the clock to your other screens over your local network, without going through our servers:</p>
   <ul>
     <li><strong>Nearby iPhones, iPads and Macs</strong> connect over your Wi-Fi network, a direct Wi-Fi link or Bluetooth, and only after someone enters the controller's 6-digit code. The two devices check the code with each other before any clock data is shared, and the code itself is never sent.</li>
     <li><strong>The browser viewer</strong>, when you switch it on, lets devices on the same network open the clock page at this device's address. The page shows only the clock (the time, segment title and speaker, and any message you send). It can't change anything, and it stops when you switch it off. The same page can be used as an OBS or vMix browser source.</li>
+    <li><strong>Cast Clock</strong> (Android), when you choose a TV, sends only the clock (the time, segment title and speaker, and any message you send) from your device to that Chromecast or Google TV over your local network. Operator notes are never sent. The TV needs the internet to load the program that shows the clock, either Google’s media player or our clock page at avpatchwork.com, whose web host sees the TV’s IP address as for any web page. Google’s Cast software in the app sends Google anonymous information about casting (such as finding TVs and starting a session, with details of your device and the app), never your run of show. See <a href="https://developers.google.com/cast/docs/android_sender/data_disclosure" rel="noopener">Google’s Cast data disclosure</a>.</li>
     <li><strong>Remote control</strong> (Stream Deck, Bitfocus Companion), when you switch it on, takes commands such as start, pause and send a message from devices on your local network that know the 6-digit PIN. With the same PIN, a read-only data source (for vMix titles) gives the segment titles, speakers, lengths and live times. Operator notes are never included. It only answers devices on your local network, never the internet. After 5 wrong PINs it stops answering that device for a while, and it ignores commands sent from web pages.</li>
   </ul>
   <p>Your device may ask for permission to use the local network or Bluetooth for this.</p>

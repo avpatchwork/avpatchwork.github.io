@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Show Clock on a Chromecast: Google's Cast receiver page for Cast Clock. The Android app sends what to draw
+     (CastPage.kt); this draws it, as the app's browser viewer does (Network.kt, Page). Registered by URL in the
+     Cast Developer Console. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Show Clock</title><style>
+:root{--face:#000;--text:#fff;--digits:#fff;--warn:#ffc400;--over:#ff3b30;--track:#333}
+html,body{margin:0;height:100%;background:var(--face);color:var(--text);font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+/* Wide margins: some TVs crop the edges. */
+#f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:5vh 5vw;box-sizing:border-box}
+#title{font-size:5vh;font-weight:600;opacity:.9;text-align:center}
+#speaker{font-size:3.6vh;opacity:.7;margin-top:-1.5vh}
+#time{font-weight:700;font-variant-numeric:tabular-nums;line-height:1;font-size:min(30vw,52vh);letter-spacing:-.02em}
+body.m #time{font-size:min(26vw,40vh)}
+#bar{width:80vw;height:1.2vh;background:var(--track);border-radius:1vh;overflow:hidden}#bar i{display:block;height:100%;background:currentColor}
+#next{font-size:3.4vh;opacity:.6}#clock{position:absolute;top:5vh;right:5vw;font-size:4vh;opacity:.7;font-variant-numeric:tabular-nums}
+#msg{width:88vw;box-sizing:border-box;text-align:center;font-size:7vh;font-weight:700;padding:1.6vh 2vh;border-radius:2vh;background:var(--text);color:var(--face)}
+.normal{color:var(--digits)}.warn{color:var(--warn)}.wrap,.over{color:var(--over)}.idle{color:#8e8e93}
+#msg.warn{background:#ffc400;color:#000}#msg.wrap{background:#ff3b30;color:#fff}
+.flash{animation:fl 1s steps(2,start) infinite}@keyframes fl{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+#lost{position:absolute;bottom:5vh;left:5vw;font-size:2.4vh;color:#888}
+#waiting{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5vh;color:#8e8e93}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="waiting">Waiting For Show Clock</div>
+<div id="f" hidden><div id="clock"></div><div id="title"></div><div id="speaker"></div>
+<div id="time" class="idle"></div><div id="bar" hidden><i></i></div><div id="next"></div><div id="msg" hidden></div></div>
+<div id="lost" hidden>Reconnecting…</div>
+<script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let silence;
+// Messages arrive on every change and at least every two seconds.
+function heard(){$('lost').hidden=true;clearTimeout(silence);silence=setTimeout(()=>{$('lost').hidden=false},6000)}
+function theme(t){const s=document.documentElement.style;
+for(const k of ['face','text','digits','warn','over'])if(/^#[0-9a-f]{6}$/i.test(t[k]))s.setProperty('--'+k,t[k]);s.setProperty('--track',t.light?'#ddd':'#333')}
+function render(f){$('waiting').hidden=true;$('f').hidden=false;
+// Blackout is black in every theme.
+document.body.style.background=f.blackout?'#000':'';$('f').style.visibility=f.blackout?'hidden':'visible';
+$('time').textContent=f.time;$('time').className=f.tone;$('title').textContent=f.title;$('speaker').textContent=f.speaker;
+$('next').textContent=f.next;$('clock').textContent=f.clock;
+if(f.progress!=null){$('bar').hidden=false;$('bar').className=f.tone;$('bar').firstChild.style.width=(f.progress*100)+'%'}else{$('bar').hidden=true}
+const message=f.message&&!f.blackout;document.body.classList.toggle('m',!!message);$('msg').hidden=!message;
+if(message){$('msg').textContent=f.message;const cls=(f.messageTone||'normal')+(f.messageFlash?' flash':'');
+// Setting the same class again would restart the flashing.
+if($('msg').className!==cls)$('msg').className=cls}}
+function show(m){heard();if(m.theme)theme(m.theme);if(m.face)render(m.face)}
+
+if(window.cast&&cast.framework){
+const NAMESPACE='urn:x-cast:com.avpatchwork.showclock';
+const context=cast.framework.CastReceiverContext.getInstance();
+// Only the device that started feeding the page; another one that joins can't write to the speaker's screen.
+let owner=null;
+context.addCustomMessageListener(NAMESPACE,e=>{if(!e.data||typeof e.data!=='object')return;if(owner===null)owner=e.senderId;if(e.senderId!==owner)return;show(e.data);if(e.data.ack)context.sendCustomMessage(NAMESPACE,e.senderId,{ready:true})});
+// Stop Casting closes the page at once. A device that drops off gets three minutes to come back, mid-show.
+let leaving;
+context.addEventListener(cast.framework.system.EventType.SENDER_CONNECTED,()=>clearTimeout(leaving));
+context.addEventListener(cast.framework.system.EventType.SENDER_DISCONNECTED,e=>{
+if(e.senderId===owner)owner=null;
+if(context.getSenders().length)return;
+if(e.reason===cast.framework.system.DisconnectReason.REQUESTED_BY_SENDER)window.close();
+else leaving=setTimeout(()=>window.close(),180000)});
+const options=new cast.framework.CastReceiverOptions();
+// No video is played, so the usual idle timeout and players don't apply.
+options.disableIdleTimeout=true;options.skipPlayersLoad=true;
+options.customNamespaces={[NAMESPACE]:cast.framework.system.MessageType.JSON};
+context.start(options);
+}
+</script></body></html>
