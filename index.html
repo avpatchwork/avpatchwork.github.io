@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-/* Layout: a patch-bay hero (headline left, an order being patched right), a "get it" rack of store rows, then the app. */
+/* Layout: a patch-bay hero (headline left, a gear list being patched right), a "get it" rack of store rows, then the app. */
 :root {
   --ground: #eef1f5;       /* page, faintly blue like a rack-room wall */
   --panel: #ffffff;
@@ -140,6 +140,8 @@ a { color: inherit; }
 .family article { display: flex; flex-direction: column; }
 .family .beta { margin-top: auto; padding-top: 14px; font-weight: 600; font-size: 15px; text-decoration: none; }
 .family .beta:hover { text-decoration: underline; }
+.family .links { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.family .links .beta { margin-top: 0; padding-top: 0; }
 .family .soon-card { position: relative; overflow: hidden; }
 .family .soon-card img { opacity: .8; }
 .family .soon-text { color: var(--ink-soft); }
@@ -227,7 +229,7 @@ footer a { color: var(--ink-soft); }
   <div>
     <span class="label">For live-event AV crews</span>
     <h1>Plan the signal.</h1>
-    <p class="lede">Paste an AV order and get a <b>patched wiring diagram</b>, the <b>cable pick list</b> and the adapters you'll need, before the truck is loaded.</p>
+    <p class="lede">Answer a few questions and get a <b>patched wiring diagram</b>, the <b>cable pick list</b> and the adapters you'll need, before the truck is loaded.</p>
     <div class="cta" id="cta">
       <a class="btn primary" href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Get it for Windows<small>Microsoft Store · free</small></a>
       <a class="btn ghost" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">Try the iPhone, iPad &amp; Mac beta<small>TestFlight · free</small></a>
@@ -278,16 +280,15 @@ footer a { color: var(--ink-soft); }
 <main>
 <section><div class="wrap">
   <span class="label kicker">The app</span>
-  <h2>From a pasted order to the cables on the cart.</h2>
+  <h2>From a few questions to the cables on the cart.</h2>
   <figure class="desk"><img src="img/windows-diagram.jpg" alt="AV Patchwork on Windows: a sales-meeting plan with laptop, camera, switcher, projector, LED wall and audio console, every cable labelled with type and length" loading="lazy" width="1600" height="900"><figcaption><b>On Windows.</b> The whole room on one screen, every run labelled with its cable and length.</figcaption></figure>
   <div class="media">
     <figure><img src="img/1-diagram.jpg" alt="A wiring diagram with a switcher, projector, LED wall and audio console" loading="lazy" width="506" height="1100"><figcaption><b>Diagram.</b> Every port, every cable, color-coded by signal.</figcaption></figure>
-    <figure><img src="img/2-import.jpg" alt="Importing a pasted AV order" loading="lazy" width="506" height="1100"><figcaption><b>Import.</b> Paste a gear list; the app finds the models.</figcaption></figure>
     <figure><img src="img/3-lists.jpg" alt="Pick list of cables and adapters" loading="lazy" width="506" height="1100"><figcaption><b>Lists.</b> Cables, adapters and lengths to pull.</figcaption></figure>
   </div>
   <div class="wide">
     <video src="img/teaser.mp4" poster="img/teaser.jpg" controls playsinline preload="none"
-      aria-label="20-second AV Patchwork teaser: paste an order, get a patched diagram and cable pick list"></video>
+      aria-label="20-second AV Patchwork teaser: build a patched diagram and cable pick list"></video>
   </div>
 </div></section>
 
@@ -307,8 +308,8 @@ footer a { color: var(--ink-soft); }
     </div>
     <div class="row">
       <div class="plat">Android<span class="label">Phones and tablets</span></div>
-      <p><span class="status wait">Coming soon</span>&ensp;On its way to Google Play.</p>
-      <span class="soon">Not yet available</span>
+      <p><span class="status wait">In testing</span>&ensp;The Android app is in Google Play testing now. The public release follows once testing is done.</p>
+      <span class="soon">Not Yet On Google Play</span>
     </div>
   </div>
 </div></section>
@@ -329,17 +330,17 @@ footer a { color: var(--ink-soft); }
   <span class="label kicker">More from AV Patchwork</span>
   <h2>Three small tools for show day.</h2>
   <div class="family">
-    <article><img src="img/family-showclock.png" alt="" width="96" height="96" loading="lazy"><h3>Show Clock</h3><p>A stage timer and speaker clock for any screen: HDMI, AirPlay, nearby devices or a web browser. Count down or up, catch up when the show runs late, and import a CSV run of show.</p><ul class="plats" aria-label="Platforms"><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li data-win>Windows <span>soon</span></li><li>Android <span>soon</span></li></ul><a class="beta" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener">Try the Show Clock beta</a></article>
-    <article class="soon-card"><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><ul class="plats" aria-label="Platforms"><li>iPhone, iPad &amp; Mac <span>soon</span></li><li>Windows <span>soon</span></li><li>Android <span>soon</span></li></ul><span class="beta soon-text">Coming soon</span></article>
-    <article><img src="img/family-cablelabeler.png" alt="" width="96" height="96" loading="lazy"><h3>Cable Labeler</h3><p>Matching labels for both ends of every cable, for Brother P-touch, Dymo and Avery sheets, printed or saved as a PDF.</p><ul class="plats" aria-label="Platforms"><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li data-win>Windows <span>soon</span></li><li>Android <span>soon</span></li></ul><a class="beta" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener">Try the Cable Labeler beta</a></article>
+    <article><img src="img/family-showclock.png" alt="" width="96" height="96" loading="lazy"><h3>Show Clock</h3><p>A stage timer and speaker clock for any screen: HDMI, AirPlay, nearby devices or a web browser. Count down or up, catch up when the show runs late, and import a CSV run of show.</p><ul class="plats" aria-label="Platforms"><li class="live" data-win>Windows <span>live</span></li><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://apps.microsoft.com/detail/9NPSL3V1HTDQ" rel="noopener">Get Show Clock For Windows</a><a class="beta" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener">Try The Show Clock Beta</a></div></article>
+    <article><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><ul class="plats" aria-label="Platforms"><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li>Windows <span>soon</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://testflight.apple.com/join/XErZgbYY" rel="noopener">Try The DMX Pocket Beta</a></div></article>
+    <article><img src="img/family-cablelabeler.png" alt="" width="96" height="96" loading="lazy"><h3>Cable Labeler</h3><p>Matching labels for both ends of every cable, for Brother P-touch, Brady, Niimbot, Dymo and Avery sheets, printed or saved as a PDF.</p><ul class="plats" aria-label="Platforms"><li class="live" data-win>Windows <span>live</span></li><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://apps.microsoft.com/detail/9NJHK8DSLFWN" rel="noopener">Get Cable Labeler For Windows</a><a class="beta" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener">Try The Cable Labeler Beta</a></div></article>
   </div>
-  <p class="family-note">Free. Show Clock and Cable Labeler are waiting for App Store review; try them now in public beta on iPhone, iPad and Mac through Apple's TestFlight app. Windows versions are on their way to the Microsoft Store; DMX Pocket and Android are coming.</p>
+  <p class="family-note">Free. Show Clock and Cable Labeler are on the Microsoft Store for Windows today. On iPhone, iPad and Mac, all three are in public beta through Apple's TestFlight app while they wait for App Store review. Android versions of all four apps are in Google Play testing, and DMX Pocket for Windows is next. Updated December 15, 2026.</p>
 </div></section>
 
 <section><div class="wrap">
   <div class="privacy">
     <span class="label kicker">Your work stays yours</span>
-    <p style="margin-top:8px">There's no account to make. Projects stay on your device, or in your own iCloud on Apple devices. Client names and pricing on imported orders are never kept. Read the <a href="privacy.html">privacy policy</a>.</p>
+    <p style="margin-top:8px">There's no account to make. Projects stay on your device, or in your own iCloud on Apple devices. Read the <a href="privacy.html">privacy policy</a>.</p>
   </div>
 </div></section>
 </main>
