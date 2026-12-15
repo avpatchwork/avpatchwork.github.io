@@ -16,6 +16,7 @@ body.m #time{font-size:min(26vw,40vh)}
 #bar{width:80vw;height:1.2vh;background:var(--track);border-radius:1vh;overflow:hidden}#bar i{display:block;height:100%;background:currentColor}
 #next{font-size:3.4vh;opacity:.6}#clock{position:absolute;top:5vh;right:5vw;font-size:4vh;opacity:.7;font-variant-numeric:tabular-nums}
 #msg{width:88vw;box-sizing:border-box;text-align:center;font-size:7vh;font-weight:700;padding:1.6vh 2vh;border-radius:2vh;background:var(--text);color:var(--face)}
+#cue{font-size:3.6vh;font-weight:600}
 .normal{color:var(--digits)}.warn{color:var(--warn)}.wrap,.over{color:var(--over)}.idle{color:#8e8e93}
 #msg.warn{background:#ffc400;color:#000}#msg.wrap{background:#ff3b30;color:#fff}
 .flash{animation:fl 1s steps(2,start) infinite}@keyframes fl{to{visibility:hidden}}
@@ -26,7 +27,7 @@ body.m #time{font-size:min(26vw,40vh)}
 </style></head><body>
 <div id="waiting">Waiting For Show Clock</div>
 <div id="f" hidden><div id="clock"></div><div id="title"></div><div id="speaker"></div>
-<div id="time" class="idle"></div><div id="bar" hidden><i></i></div><div id="next"></div><div id="msg" hidden></div></div>
+<div id="time" class="idle"></div><div id="cue" hidden></div><div id="bar" hidden><i></i></div><div id="next"></div><div id="msg" hidden></div></div>
 <div id="lost" hidden>Reconnecting…</div>
 <script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
 <script>
@@ -39,7 +40,7 @@ for(const k of ['face','text','digits','warn','over'])if(/^#[0-9a-f]{6}$/i.test(
 function render(f){$('waiting').hidden=true;$('f').hidden=false;
 // Blackout is black in every theme.
 document.body.style.background=f.blackout?'#000':'';$('f').style.visibility=f.blackout?'hidden':'visible';
-$('time').textContent=f.time;$('time').className=f.tone;$('title').textContent=f.title;$('speaker').textContent=f.speaker;
+$('time').textContent=f.time;$('time').className=f.tone;$('cue').hidden=!(f.tone==='warn'||f.tone==='wrap');$('cue').textContent=f.tone==='wrap'?'Wrap Up':'Running Short';$('cue').className=f.tone;$('title').textContent=f.title;$('speaker').textContent=f.speaker;
 $('next').textContent=f.next;$('clock').textContent=f.clock;
 if(f.progress!=null){$('bar').hidden=false;$('bar').className=f.tone;$('bar').firstChild.style.width=(f.progress*100)+'%'}else{$('bar').hidden=true}
 const message=f.message&&!f.blackout;document.body.classList.toggle('m',!!message);$('msg').hidden=!message;
