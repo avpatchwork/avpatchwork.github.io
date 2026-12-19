@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AV Patchwork</title>
+<title>AV Patchwork | Wiring Diagrams &amp; Cable Pick Lists</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Wiring diagrams, cable pick lists and gear plans for live-event AV crews. On Windows now; public beta for iPhone, iPad and Mac.">
+<meta name="apple-itunes-app" content="app-id=6829274620">
+<meta name="description" content="Plan live-event AV: patched wiring diagrams, cable pick lists, adapters and DMX patches. Free on iPhone, iPad and Windows. Mac and Android in testing.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AV Patchwork">
-<meta property="og:title" content="AV Patchwork">
-<meta property="og:description" content="Wiring diagrams, cable pick lists and gear plans for live-event AV crews.">
+<meta property="og:title" content="AV Patchwork | Wiring Diagrams &amp; Cable Pick Lists">
+<meta property="og:description" content="Answer a few questions and get a patched wiring diagram, the cable pick list and the adapters you need. Free on iPhone, iPad and Windows.">
+<meta name="twitter:title" content="AV Patchwork | Wiring Diagrams &amp; Cable Pick Lists">
+<meta name="twitter:description" content="Patched wiring diagrams, cable pick lists and DMX patches for live-event AV crews.">
 <meta property="og:url" content="https://avpatchwork.com/">
 <meta property="og:image" content="https://avpatchwork.com/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -18,6 +21,16 @@
 <link rel="canonical" href="https://avpatchwork.com/">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://avpatchwork.com/#org","name":"AV Patchwork","url":"https://avpatchwork.com/","logo":"https://avpatchwork.com/icon.png","email":"support@avpatchwork.com"},
+{"@type":"WebSite","@id":"https://avpatchwork.com/#site","url":"https://avpatchwork.com/","name":"AV Patchwork","publisher":{"@id":"https://avpatchwork.com/#org"}},
+{"@type":"SoftwareApplication","name":"AV Patchwork","applicationCategory":"BusinessApplication","operatingSystem":"iOS, iPadOS, Windows 10, Windows 11","description":"Patched wiring diagrams, cable pick lists, adapters and DMX patches for live-event AV crews.","url":"https://avpatchwork.com/","downloadUrl":"https://apps.apple.com/us/app/av-patchwork/id6829274620","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://avpatchwork.com/#org"}},
+{"@type":"SoftwareApplication","name":"DMX Pocket","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS, iPadOS, macOS, Windows 10, Windows 11","description":"DMX start addresses with no overlaps, and the DIP switch settings for each fixture.","downloadUrl":"https://apps.apple.com/us/app/dmx-pocket/id6838174522","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://avpatchwork.com/#org"}},
+{"@type":"SoftwareApplication","name":"Show Clock","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","description":"A stage timer and speaker clock for any screen, with a Back Of House view.","downloadUrl":"https://apps.microsoft.com/detail/9NPSL3V1HTDQ","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://avpatchwork.com/#org"}},
+{"@type":"SoftwareApplication","name":"Cable Labeler","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"Matching labels for both ends of every cable, for Brother, Brady, Niimbot, Dymo and Avery.","downloadUrl":"https://apps.apple.com/us/app/cable-labeler/id6838174345?mt=12","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://avpatchwork.com/#org"}}
+]}
+</script>
 <style>
 /* Layout: a patch-bay hero (headline left, a gear list being patched right), a "get it" rack of store rows, then the app. */
 :root {
@@ -164,6 +177,8 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -.02em; line-height: 1
 .status.beta { color: var(--beta); }
 .row .btn.store { background: var(--signal); color: #fff; white-space: nowrap; }
 .row .btn.store:hover { opacity: .88; }
+.row .pair { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.beta-how { margin: 0 0 18px; max-width: 52em; line-height: 1.7; }
 .row .soon { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
 
 /* Show the app */
@@ -216,13 +231,14 @@ footer a { color: var(--ink-soft); }
   .media figure:last-child { display: none; }
   .row { grid-template-columns: 1fr; }
   .row .btn.store, .row .soon { justify-self: start; }
+  .row .pair { justify-content: flex-start; }
 }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="./"><img src="img/logo-on-dark.png" alt="AV Patchwork" width="165" height="44"></a>
-  <nav><a class="dl" href="#get">Download</a><a href="#family">Apps</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <nav><a class="dl" href="#get">Download</a><a href="#family">Apps</a><a href="#beta">Beta</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -232,7 +248,7 @@ footer a { color: var(--ink-soft); }
     <p class="lede">Answer a few questions and get a <b>patched wiring diagram</b>, the <b>cable pick list</b> and the adapters you'll need, before the truck is loaded.</p>
     <div class="cta" id="cta">
       <a class="btn primary" href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Get it for Windows<small>Microsoft Store · free</small></a>
-      <a class="btn ghost" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">Try the iPhone, iPad &amp; Mac beta<small>TestFlight · free</small></a>
+      <a class="btn ghost" href="https://apps.apple.com/us/app/av-patchwork/id6829274620" rel="noopener">Get It On iPhone &amp; iPad<small>App Store · free</small></a>
     </div>
   </div>
   <svg class="patch" viewBox="0 0 520 300" role="img" aria-label="Color-coded cables: a laptop (HDMI) and a camera (SDI) into a video switcher feeding the projector, and two mics (XLR) into an audio console feeding the PA">
@@ -280,7 +296,7 @@ footer a { color: var(--ink-soft); }
 <main>
 <section><div class="wrap">
   <span class="label kicker">The app</span>
-  <h2>From a few questions to the cables on the cart.</h2>
+  <h2>From A Few Questions To The Cables On The Cart.</h2>
   <figure class="desk"><img src="img/windows-diagram.jpg" alt="AV Patchwork on Windows: a sales-meeting plan with laptop, camera, switcher, projector, LED wall and audio console, every cable labelled with type and length" loading="lazy" width="1600" height="900"><figcaption><b>On Windows.</b> The whole room on one screen, every run labelled with its cable and length.</figcaption></figure>
   <div class="media">
     <figure><img src="img/1-diagram.jpg" alt="A wiring diagram with a switcher, projector, LED wall and audio console" loading="lazy" width="506" height="1100"><figcaption><b>Diagram.</b> Every port, every cable, color-coded by signal.</figcaption></figure>
@@ -294,7 +310,7 @@ footer a { color: var(--ink-soft); }
 
 <section id="get"><div class="wrap">
   <span class="label kicker">Download</span>
-  <h2>Free on Windows today. iPhone, iPad and Mac in public beta.</h2>
+  <h2>Free On iPhone, iPad And Windows. Mac And Android Are In Testing.</h2>
   <div class="get" id="get-rows">
     <div class="row">
       <div class="plat">Windows<span class="label">10 and 11</span></div>
@@ -302,14 +318,19 @@ footer a { color: var(--ink-soft); }
       <a class="btn store" href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Microsoft Store</a>
     </div>
     <div class="row">
-      <div class="plat">iPhone, iPad, Mac<span class="label">Public beta</span></div>
-      <p><span class="status beta">Beta</span>&ensp;Join the beta through Apple's TestFlight app. The App Store release is waiting for Apple's review.</p>
-      <a class="btn store" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">Join on TestFlight</a>
+      <div class="plat">iPhone &amp; iPad<span class="label">iOS 17 and later</span></div>
+      <p><span class="status live">Live</span>&ensp;Free on the App Store. Want the newest build first? Join the public beta through Apple's TestFlight app.</p>
+      <a class="btn store" href="https://apps.apple.com/us/app/av-patchwork/id6829274620" rel="noopener">App Store</a>
+    </div>
+    <div class="row">
+      <div class="plat">Mac<span class="label">Public beta</span></div>
+      <p><span class="status beta">Beta</span>&ensp;Join the beta through Apple's TestFlight app. The Mac App Store release is waiting for Apple's review.</p>
+      <a class="btn store" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">Join On TestFlight</a>
     </div>
     <div class="row">
       <div class="plat">Android<span class="label">Phones and tablets</span></div>
-      <p><span class="status wait">In testing</span>&ensp;The Android app is in Google Play testing now. The public release follows once testing is done.</p>
-      <span class="soon">Not Yet On Google Play</span>
+      <p><span class="status beta">Beta</span>&ensp;Invite-only test on Google Play. The public release follows once testing is done.</p>
+      <a class="btn store" href="#beta">How To Join</a>
     </div>
   </div>
 </div></section>
@@ -317,24 +338,52 @@ footer a { color: var(--ink-soft); }
 
 <section><div class="wrap">
   <span class="label kicker">What it does</span>
-  <h2>Built around how a show actually gets wired.</h2>
+  <h2>Built Around How A Show Actually Gets Wired.</h2>
   <div class="does">
-    <div><span class="label">Gear</span><h3>Thousands of real models</h3><p>Switchers, displays, projectors, consoles, stage boxes, speakers and lights, each with its real ports.</p></div>
-    <div><span class="label">Cables</span><h3>Adapters worked out for you</h3><p>Connect port to port. HDMI to SDI, XLR to TRS, long runs to fiber: the app names the cable or converter.</p></div>
-    <div><span class="label">Lighting</span><h3>DMX patch</h3><p>Address fixtures by universe and channel, with runs kept to sensible lengths.</p></div>
-    <div><span class="label">Export</span><h3>Share it with the crew</h3><p>PDF, spreadsheet, or a diagram image at 4K. Lengths in feet or meters.</p></div>
+    <div><span class="label">Gear</span><h3>Thousands Of Real Models</h3><p>Switchers, displays, projectors, consoles, stage boxes, speakers and lights, each with its real ports.</p></div>
+    <div><span class="label">Cables</span><h3>Adapters Worked Out For You</h3><p>Connect port to port. HDMI to SDI, XLR to TRS, long runs to fiber: the app names the cable or converter.</p></div>
+    <div><span class="label">Lighting</span><h3>DMX Patch</h3><p>Address fixtures by universe and channel, with runs kept to sensible lengths.</p></div>
+    <div><span class="label">Export</span><h3>Share It With The Crew</h3><p>PDF, spreadsheet, or a diagram image at 4K. Lengths in feet or meters.</p></div>
+  </div>
+</div></section>
+
+<section id="beta"><div class="wrap">
+  <span class="label kicker">Beta testing</span>
+  <h2>Help Test The Newest Builds.</h2>
+  <p class="family-note beta-how"><b>iPhone, iPad and Mac:</b> install Apple's TestFlight app, then tap Join On TestFlight.<br><b>Android:</b> first email <a href="mailto:support@avpatchwork.com?subject=Android%20test">support@avpatchwork.com</a> the Google account you use on Google Play. Once we add you, tap Join Android Test on your phone. Google Play may show a temporary name such as “com.avpatchwork (unreviewed)”; that is expected.<br><b>Windows:</b> get the apps from the Microsoft Store: <a href="https://apps.microsoft.com/detail/9N6502GK0PBZ">AV Patchwork</a>, <a href="https://apps.microsoft.com/detail/9NPSL3V1HTDQ">Show Clock</a>, <a href="https://apps.microsoft.com/detail/9N59XQ5T1PFF">DMX Pocket</a> and <a href="https://apps.microsoft.com/detail/9NJHK8DSLFWN">Cable Labeler</a>.<br>Send what you find from TestFlight or to the support email.</p>
+  <div class="get">
+    <div class="row">
+      <div class="plat">AV Patchwork<span class="label">iPhone, iPad &amp; Mac · Android</span></div>
+      <p>TestFlight is open to anyone with the link. Android is invite only.</p>
+      <div class="pair"><a class="btn store" href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener" aria-label="Join The AV Patchwork TestFlight Beta">Join On TestFlight</a><a class="btn store" href="https://play.google.com/apps/internaltest/4701748027437345954" rel="noopener" aria-label="Join The AV Patchwork Android Test">Join Android Test</a></div>
+    </div>
+    <div class="row">
+      <div class="plat">Show Clock<span class="label">iPhone, iPad &amp; Mac · Android</span></div>
+      <p>TestFlight is open to anyone with the link. Android is invite only.</p>
+      <div class="pair"><a class="btn store" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener" aria-label="Join The Show Clock TestFlight Beta">Join On TestFlight</a><a class="btn store" href="https://play.google.com/apps/internaltest/4699311097604958611" rel="noopener" aria-label="Join The Show Clock Android Test">Join Android Test</a></div>
+    </div>
+    <div class="row">
+      <div class="plat">DMX Pocket<span class="label">iPhone, iPad &amp; Mac · Android</span></div>
+      <p>TestFlight is open to anyone with the link. Android is invite only.</p>
+      <div class="pair"><a class="btn store" href="https://testflight.apple.com/join/XErZgbYY" rel="noopener" aria-label="Join The DMX Pocket TestFlight Beta">Join On TestFlight</a><a class="btn store" href="https://play.google.com/apps/internaltest/4701403605738230940" rel="noopener" aria-label="Join The DMX Pocket Android Test">Join Android Test</a></div>
+    </div>
+    <div class="row">
+      <div class="plat">Cable Labeler<span class="label">iPhone, iPad &amp; Mac · Android</span></div>
+      <p>TestFlight is open to anyone with the link. Android is invite only.</p>
+      <div class="pair"><a class="btn store" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener" aria-label="Join The Cable Labeler TestFlight Beta">Join On TestFlight</a><a class="btn store" href="https://play.google.com/apps/internaltest/4699178224881761313" rel="noopener" aria-label="Join The Cable Labeler Android Test">Join Android Test</a></div>
+    </div>
   </div>
 </div></section>
 
 <section id="family"><div class="wrap">
   <span class="label kicker">More from AV Patchwork</span>
-  <h2>Three small tools for show day.</h2>
+  <h2>Three Small Tools For Show Day.</h2>
   <div class="family">
-    <article><img src="img/family-showclock.png" alt="" width="96" height="96" loading="lazy"><h3>Show Clock</h3><p>A stage timer and speaker clock for any screen: HDMI, AirPlay, nearby devices or a web browser. Count down or up, catch up when the show runs late, and import a CSV run of show.</p><ul class="plats" aria-label="Platforms"><li class="live" data-win>Windows <span>live</span></li><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://apps.microsoft.com/detail/9NPSL3V1HTDQ" rel="noopener">Get Show Clock For Windows</a><a class="beta" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener">Try The Show Clock Beta</a></div></article>
-    <article><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><ul class="plats" aria-label="Platforms"><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li>Windows <span>soon</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://testflight.apple.com/join/XErZgbYY" rel="noopener">Try The DMX Pocket Beta</a></div></article>
-    <article><img src="img/family-cablelabeler.png" alt="" width="96" height="96" loading="lazy"><h3>Cable Labeler</h3><p>Matching labels for both ends of every cable, for Brother P-touch, Brady, Niimbot, Dymo and Avery sheets, printed or saved as a PDF.</p><ul class="plats" aria-label="Platforms"><li class="live" data-win>Windows <span>live</span></li><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://apps.microsoft.com/detail/9NJHK8DSLFWN" rel="noopener">Get Cable Labeler For Windows</a><a class="beta" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener">Try The Cable Labeler Beta</a></div></article>
+    <article><img src="img/family-showclock.png" alt="" width="96" height="96" loading="lazy"><h3>Show Clock</h3><p>A stage timer and speaker clock for any screen: HDMI, AirPlay, Chromecast or a web browser. A Back Of House view shows time left and elapsed, and the Apple Watch app (in the beta) keeps the time on your wrist. Count down or up, catch up when the show runs late, and import a CSV run of show.</p><ul class="plats" aria-label="Platforms"><li class="live" data-win>Windows <span>live</span></li><li class="beta">iPhone, iPad &amp; Mac <span>beta</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://apps.microsoft.com/detail/9NPSL3V1HTDQ" rel="noopener">Get Show Clock For Windows</a><a class="beta" href="https://testflight.apple.com/join/RfdfMCYu" rel="noopener">Try The Show Clock Beta</a><a class="beta" href="#beta">Join The Android Test</a></div></article>
+    <article><img src="img/family-dmxpocket.png" alt="" width="96" height="96" loading="lazy"><h3>DMX Pocket</h3><p>Start addresses with no overlaps, and the DIP switch settings for each fixture.</p><ul class="plats" aria-label="Platforms"><li class="live">iPhone, iPad &amp; Mac <span>live</span></li><li class="live" data-win>Windows <span>live</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://apps.apple.com/us/app/dmx-pocket/id6838174522" rel="noopener">Get DMX Pocket On The App Store</a><a class="beta" href="https://testflight.apple.com/join/XErZgbYY" rel="noopener">Try The DMX Pocket Beta</a><a class="beta" href="https://apps.microsoft.com/detail/9N59XQ5T1PFF" rel="noopener">Get DMX Pocket For Windows</a><a class="beta" href="#beta">Join The Android Test</a></div></article>
+    <article><img src="img/family-cablelabeler.png" alt="" width="96" height="96" loading="lazy"><h3>Cable Labeler</h3><p>Matching labels for both ends of every cable, for Brother P-touch, Brady, Niimbot, Dymo and Avery sheets, printed or saved as a PDF.</p><ul class="plats" aria-label="Platforms"><li class="live" data-win>Windows <span>live</span></li><li class="live">Mac <span>live</span></li><li class="beta">iPhone &amp; iPad <span>beta</span></li><li class="beta">Android <span>testing</span></li></ul><div class="links"><a class="beta" href="https://apps.microsoft.com/detail/9NJHK8DSLFWN" rel="noopener">Get Cable Labeler For Windows</a><a class="beta" href="https://apps.apple.com/us/app/cable-labeler/id6838174345?mt=12" rel="noopener">Get Cable Labeler For Mac</a><a class="beta" href="https://testflight.apple.com/join/ShBtYB21" rel="noopener">Try The Cable Labeler Beta</a><a class="beta" href="#beta">Join The Android Test</a></div></article>
   </div>
-  <p class="family-note">Free. Show Clock and Cable Labeler are on the Microsoft Store for Windows today. On iPhone, iPad and Mac, all three are in public beta through Apple's TestFlight app while they wait for App Store review. Android versions of all four apps are in Google Play testing, and DMX Pocket for Windows is next. Updated December 15, 2026.</p>
+  <p class="family-note">Free. DMX Pocket is on the App Store for iPhone, iPad and Mac. Cable Labeler is on the Mac App Store, and Show Clock, DMX Pocket and Cable Labeler are on the Microsoft Store for Windows. Show Clock (iPhone, iPad and Mac) and Cable Labeler (iPhone and iPad) are in public beta through Apple's TestFlight app while they wait for App Store review. Android versions of all four apps are in Google Play testing. Updated December 19, 2026.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -347,18 +396,18 @@ footer a { color: var(--ink-soft); }
 
 <footer><div class="wrap">
   <span>© <span id="y">2026</span> AV Patchwork</span>
-  <a href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Microsoft Store</a><a href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">TestFlight beta</a><a href="#family">Apps</a>
+  <a href="https://apps.microsoft.com/detail/9N6502GK0PBZ" rel="noopener">Microsoft Store</a><a href="https://apps.apple.com/us/app/av-patchwork/id6829274620" rel="noopener">App Store</a><a href="https://testflight.apple.com/join/TtqjZrHf" rel="noopener">TestFlight Beta</a><a href="#family">Apps</a>
   <a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:support@avpatchwork.com">support@avpatchwork.com</a>
 </div></footer>
 <script>
 document.getElementById("y").textContent = new Date().getFullYear();
-// Apple visitors see the TestFlight beta first (in the hero and the download list); everyone else sees Windows first.
+// Apple visitors see the App Store first (in the hero and the download list); everyone else sees Windows first.
 (() => {
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent));
   if (!apple) return;
-  const cta = document.getElementById("cta"), [win, beta] = cta.children;
-  win.className = "btn ghost"; beta.className = "btn primary"; cta.prepend(beta);
-  const rows = document.getElementById("get-rows"); rows.prepend(rows.children[1]);
+  const cta = document.getElementById("cta"), [win, store] = cta.children;
+  win.className = "btn ghost"; store.className = "btn primary"; cta.prepend(store);
+  const rows = document.getElementById("get-rows"), [, ipad, mac] = rows.children; rows.prepend(mac); rows.prepend(ipad);
 })();
 // Parallax: scroll progress through the hero (--p) and pointer position over it (--mx/--my).
 // Skipped entirely when reduced motion is on.

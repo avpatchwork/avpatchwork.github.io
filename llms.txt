@@ -1,0 +1,19 @@
+# AV Patchwork
+
+> Free apps for live-event AV crews: patched wiring diagrams and cable pick lists (AV Patchwork), a stage timer and speaker clock (Show Clock), DMX start addresses and DIP switch settings (DMX Pocket), and matching cable labels (Cable Labeler).
+
+## Where to get them
+- AV Patchwork: App Store (iPhone, iPad), Microsoft Store (Windows); Mac public beta on TestFlight; Android invite-only test on Google Play.
+- DMX Pocket: App Store (iPhone, iPad, Mac); Microsoft Store (Windows); Android invite-only test on Google Play.
+- Show Clock: Microsoft Store (Windows); public beta on TestFlight for iPhone, iPad and Mac; Android invite-only test on Google Play.
+- Cable Labeler: Mac App Store, Microsoft Store (Windows); public beta on TestFlight for iPhone and iPad; Android invite-only test on Google Play.
+
+Beta testers: https://avpatchwork.com/#beta (TestFlight links and how to join the Android test).
+
+## Pages
+- [Home](https://avpatchwork.com/): what each app does and where to download it.
+- [Support](https://avpatchwork.com/support.html): common questions and the support email.
+- [AV Patchwork privacy policy](https://avpatchwork.com/privacy.html)
+- [Show Clock, DMX Pocket and Cable Labeler privacy policy](https://avpatchwork.com/apps-privacy.html)
+
+Contact: support@avpatchwork.com. Last updated December 19, 2026.
