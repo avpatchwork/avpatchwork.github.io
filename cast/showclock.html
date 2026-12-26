@@ -78,13 +78,16 @@ if(window.cast&&cast.framework){
 const NAMESPACE='urn:x-cast:com.avpatchwork.showclock';
 const context=cast.framework.CastReceiverContext.getInstance();
 // Only the device that started feeding the page; another one that joins can't write to the speaker's screen.
-let owner=null;
-context.addCustomMessageListener(NAMESPACE,e=>{if(!e.data||typeof e.data!=='object')return;if(owner===null)owner=e.senderId;if(e.senderId!==owner)return;show(e.data);if(e.data.ack)context.sendCustomMessage(NAMESPACE,e.senderId,{ready:true})});
+// Its messages carry a key, so nobody else can take the screen while it is away; versions before this send none.
+let owner=null,key=null,away;
+context.addCustomMessageListener(NAMESPACE,e=>{if(!e.data||typeof e.data!=='object')return;const k=typeof e.data.key==='string'?e.data.key:null;
+if(key!==null&&k===key){owner=e.senderId;clearTimeout(away)}else if(owner===null&&key===null){owner=e.senderId;key=k;clearTimeout(away)}
+if(e.senderId!==owner)return;show(e.data);if(e.data.ack)context.sendCustomMessage(NAMESPACE,e.senderId,{ready:true})});
 // Stop Casting closes the page at once. A device that drops off gets three minutes to come back, mid-show.
 let leaving;
 context.addEventListener(cast.framework.system.EventType.SENDER_CONNECTED,()=>clearTimeout(leaving));
 context.addEventListener(cast.framework.system.EventType.SENDER_DISCONNECTED,e=>{
-if(e.senderId===owner)owner=null;
+if(e.senderId===owner){owner=null;clearTimeout(away);if(e.reason===cast.framework.system.DisconnectReason.REQUESTED_BY_SENDER)key=null;else away=setTimeout(()=>{key=null},180000)}
 if(context.getSenders().length)return;
 if(e.reason===cast.framework.system.DisconnectReason.REQUESTED_BY_SENDER)window.close();
 else leaving=setTimeout(()=>window.close(),180000)});
