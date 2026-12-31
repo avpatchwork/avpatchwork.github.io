@@ -19,14 +19,18 @@ body.m.c #time{font-size:min(20vw,30vh)}
 #msg{width:88vw;box-sizing:border-box;text-align:center;font-size:7vh;font-weight:700;padding:1.6vh 2vh;border-radius:2vh;background:var(--text);color:var(--face)}
 #cue{font-size:6.5vh;font-weight:700}
 .normal{color:var(--digits)}.warn{color:var(--warn)}.wrap,.over{color:var(--over)}.idle{color:#8e8e93}
-#msg.warn{background:#ffc400;color:#000}#msg.wrap{background:#ff3b30;color:#fff}
+#msg.warn{background:var(--warn);color:#000}#msg.wrap{background:var(--over);color:#fff}
 .flash{animation:fl 1s steps(2,start) infinite}@keyframes fl{to{visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+.pulse{animation:pl 1s steps(1,end) infinite}@keyframes pl{50%{opacity:.35}}
+#edge{position:fixed;inset:0;border:max(3px,1.2vh) solid var(--text);pointer-events:none}#edge.att{border-width:max(6px,3vh)}
+#edge.warn{border-color:var(--warn)}#edge.wrap,#edge.over{border-color:var(--over)}
+@media (prefers-reduced-motion:reduce){.flash,.pulse{animation:none}}
 #f.stale{opacity:.5}
 #lost{position:absolute;top:5vh;left:5vw;white-space:nowrap;font-size:min(3.6vh,4vw);font-weight:700;padding:.35em .8em;border-radius:2vh;background:var(--text);color:var(--face)}
 #waiting{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5vh;color:#8e8e93}
 [hidden]{display:none!important}
 </style></head><body>
+<div id="edge" hidden></div>
 <div id="waiting">Waiting For Show Clock</div>
 <div id="f" hidden><div id="clock"></div><div id="title"></div><div id="speaker"></div>
 <div id="time" class="idle"></div><div id="cue" hidden></div><div id="bar" hidden><i></i></div><div id="next"></div><div id="msg" hidden></div></div>
@@ -42,7 +46,7 @@ const text=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60;return h?h+':'+p
 const up=x=>text(Math.max(0,Math.ceil(x-.0005))),down=x=>text(Math.max(0,Math.floor(x+.0005)));
 let e=null;for(const x of a.steps)if(x.after<=s)e=x;
 if(e){const at=c=>c.at+c.move*(s-e.after),u=at(e.used);
-g.time=(e.plus?'+':'')+up(at(e.time));g.tone=e.tone;g.cue=e.cue;g.elapsed=down(u);
+g.time=(e.plus?'+':'')+up(at(e.time));g.tone=e.tone;g.cue=e.cue;g.elapsed=down(u);g.border=e.border;g.blink=e.blink;
 if(e.left){const l=at(e.left);g.over=l<0;g.left=l<0?'+'+down(-l):up(l)}
 if(f.progress!=null&&a.length)g.progress=Math.min(1,Math.max(0,u/a.length))}
 if(a.day!=null){const d=Math.floor(a.day+s+.0005)%86400,h=Math.floor(d/3600);
@@ -52,13 +56,17 @@ return g}
 // The words under the time, unless the message already says them. An older app sends no cue.
 function words(f){const c=f.cue!=null?f.cue:f.over||f.tone==='over'?'Over Time':f.tone==='wrap'?'Wrap Up':'';
 return c.toLowerCase()===(f.message||'').toLowerCase()?'':c}
+// The screen's edge: the app says its colour and whether it blinks (an older app leaves both to the tone). Flash with no
+// message makes it heavier and blinks it, but not after a lost link.
+function rim(f,lost){const heavy=!lost&&f.attention===true,b=f.border!=null?f.border:['warn','wrap','over'].includes(f.tone)?f.tone:'none';
+return{tone:b==='none'?null:b,heavy,blinks:heavy||(f.blink!=null?f.blink:f.tone==='over')}}
 /* the same in every Show Clock page: end */
 // Messages arrive on every change and at least every two seconds. When they stop, the clock counts on, without the last
 // message, which may be out of date. A blackout stays black, with no notice.
 let last=null,heard=0;
 function tick(){if(!last)return;const s=(performance.now()-heard)/1000,lost=s>6;
 $('f').classList.toggle('stale',lost);$('lost').hidden=!lost||!!last.blackout;
-if(s>2.5)render(Object.assign({},later(last,s),lost?{message:null}:{}))}
+if(s>2.5)render(Object.assign({},later(last,s),lost?{message:null}:{},s>3?{attention:null}:{}))}
 setInterval(tick,250);
 function theme(t){const s=document.documentElement.style;
 for(const k of ['face','text','digits','warn','over'])if(/^#[0-9a-f]{6}$/i.test(t[k]))s.setProperty('--'+k,t[k]);s.setProperty('--track',t.light?'#ddd':'#333')}
@@ -71,7 +79,11 @@ if(f.progress!=null){$('bar').hidden=false;$('bar').className=f.tone;$('bar').fi
 const message=f.message&&!f.blackout;document.body.classList.toggle('m',!!message);$('msg').hidden=!message;
 if(message){$('msg').textContent=f.message;const cls=(f.messageTone||'normal')+(f.messageFlash?' flash':'');
 // Setting the same class again would restart the flashing.
-if($('msg').className!==cls)$('msg').className=cls}}
+if($('msg').className!==cls)$('msg').className=cls}
+// The border: the state colour when short, wrapping or over, heavier when Flash asks for the speaker's attention with no
+// message up. It blinks with the digits once over and for Flash, and holds still after a lost link.
+const on=!f.blackout,lost=$('f').classList.contains('stale'),r=rim(f,lost),p=on&&!lost&&r.blinks;
+$('edge').hidden=!(on&&(r.tone||r.heavy));$('edge').className=(r.tone||'')+(r.heavy?' att':'')+(p?' pulse':'');$('time').classList.toggle('pulse',p)}
 function show(m){heard=performance.now();if(m.theme)theme(m.theme);if(m.face){last=m.face;render(last)}tick()}
 
 if(window.cast&&cast.framework){
@@ -79,15 +91,15 @@ const NAMESPACE='urn:x-cast:com.avpatchwork.showclock';
 const context=cast.framework.CastReceiverContext.getInstance();
 // Only the device that started feeding the page; another one that joins can't write to the speaker's screen.
 // Its messages carry a key, so nobody else can take the screen while it is away; versions before this send none.
-let owner=null,key=null,away;
+let owner=null,key=null,away,held=null;
 context.addCustomMessageListener(NAMESPACE,e=>{if(!e.data||typeof e.data!=='object')return;const k=typeof e.data.key==='string'?e.data.key:null;
-if(key!==null&&k===key){owner=e.senderId;clearTimeout(away)}else if(owner===null&&key===null){owner=e.senderId;key=k;clearTimeout(away)}
+if(key!==null&&k===key){owner=e.senderId;held=null;clearTimeout(away)}else if(owner===null&&key===null&&(held===null||held===e.senderId)){owner=e.senderId;key=k;held=null;clearTimeout(away)}
 if(e.senderId!==owner)return;show(e.data);if(e.data.ack)context.sendCustomMessage(NAMESPACE,e.senderId,{ready:true})});
 // Stop Casting closes the page at once. A device that drops off gets three minutes to come back, mid-show.
 let leaving;
 context.addEventListener(cast.framework.system.EventType.SENDER_CONNECTED,()=>clearTimeout(leaving));
 context.addEventListener(cast.framework.system.EventType.SENDER_DISCONNECTED,e=>{
-if(e.senderId===owner){owner=null;clearTimeout(away);if(e.reason===cast.framework.system.DisconnectReason.REQUESTED_BY_SENDER)key=null;else away=setTimeout(()=>{key=null},180000)}
+if(e.senderId===owner){owner=null;clearTimeout(away);if(e.reason===cast.framework.system.DisconnectReason.REQUESTED_BY_SENDER){key=null;held=null}else{held=e.senderId;away=setTimeout(()=>{key=null;held=null},180000)}}
 if(context.getSenders().length)return;
 if(e.reason===cast.framework.system.DisconnectReason.REQUESTED_BY_SENDER)window.close();
 else leaving=setTimeout(()=>window.close(),180000)});
